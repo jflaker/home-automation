@@ -1,0 +1,11 @@
+*.env
+!config.example.env
+config.env
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+__pycache__/
+.venv/
+.DS_Store
+data/

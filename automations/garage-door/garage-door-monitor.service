@@ -1,0 +1,23 @@
+[Unit]
+Description=Garage Door Sensor Monitor (detect/report; close-only auto-close if implemented)
+After=network-online.target mosquitto.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Optional: set User=/Group= to the account that owns this folder.
+# User=automation
+# Group=automation
+#
+# PLACEHOLDER PATHS: systemd needs absolute paths. After copying this folder,
+# replace REPLACE_WITH_ABSOLUTE_PATH_TO_THIS_FOLDER with that absolute path.
+# Commented example only (not used by Python or config.example.env):
+#   WorkingDirectory=/home/you/garage-door
+#   ExecStart=/home/you/garage-door/.venv/bin/python /home/you/garage-door/monitor.py
+WorkingDirectory=REPLACE_WITH_ABSOLUTE_PATH_TO_THIS_FOLDER
+ExecStart=REPLACE_WITH_ABSOLUTE_PATH_TO_THIS_FOLDER/.venv/bin/python REPLACE_WITH_ABSOLUTE_PATH_TO_THIS_FOLDER/monitor.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
